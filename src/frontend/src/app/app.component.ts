@@ -19,6 +19,14 @@ export class AppComponent {
 
   items: any[] = [
     {
+      libelle: 'Accueil / documentation',
+      path: '',
+      icon: 'fa-home',
+      canView: () => {
+        return this.authService.checkRights({fonction: AppFonction.CONVENTION, droits: [Droit.LECTURE]})
+      }
+    },
+    {
       libelle: 'Tableau de bord',
       path: 'tableau-de-bord',
       icon: 'fa-columns',
