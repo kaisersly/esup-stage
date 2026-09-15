@@ -443,6 +443,16 @@ export class EtudiantComponent implements OnInit, OnChanges {
     return this.formConvention.controls.inscription.value;
   }
 
+  get isConsignes() {
+    return this.selectedInscription &&
+           [this.consigneEtablissement?.texte, this.centreGestion.consigne?.texte, ""]
+            .filter(x=>x)
+            .map(x=>x.replaceAll(/&nbsp;|&#160;|&nbsp/gi, ""))
+            .map(x=>x.replaceAll(/[\s\u00A0\u200B\u200C\u200D\uFEFF]/g, ""))
+            .map(x=>x.trim())
+            .join().length > 0;
+  }
+
   isSelected(row: any): boolean {
     return _.isEqual(row, this.selectedRow);
   }
