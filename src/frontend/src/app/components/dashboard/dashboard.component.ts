@@ -172,16 +172,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   private setupAnnees(listAnneeData: any[]): void {
     this.annees = listAnneeData;
-    this.anneeEnCours = this.annees.find((a: any) => a.anneeEnCours === true);
+    this.anneeEnCours = {
+      annee: "any",
+      libelle: "Toutes les années",
+      anneeEnCours: false,
+      any: true
+    };
 
-    if (!this.authService.isEtudiant()) {
-      this.annees.push({
-        annee: "any",
-        libelle: "Toutes les années",
-        anneeEnCours: false,
-        any: true
-      });
-    }
+    this.annees.push(this.anneeEnCours);
   }
 
   private loadComplementaryData(): void {
