@@ -271,14 +271,14 @@
     <th mat-header-cell *matHeaderCellDef>Actions</th>
     <td mat-cell *matCellDef="let row">
       @if (!showButtonText) {
-        <button type="button" class="btn-eye-single" mat-icon-button matTooltip="Visualiser" matTooltipPosition="left" aria-label="Visualiser le détail de l’élément" (click)="goToConvention(row.id)">
+        <a href="/frontend/#/conventions/{{ row.id }}" class="btn-eye-single" mat-icon-button matTooltip="Visualiser" matTooltipPosition="left" aria-label="Visualiser le détail de l’élément" (click)="goToConvention(row.id)">
           <span class="fa fa-eye" aria-hidden="true"></span>
-        </button>
+        </a>
       } @else {
-        <button type="button" mat-button class="btn-eye valid-button" matTooltip="Visualiser" matTooltipPosition="left" aria-label="Visualiser le détail de l’élément" (click)="goToConvention(row.id)">
+        <a href="/frontend/#/conventions/{{ row.id }}" mat-button class="btn-eye valid-button" matTooltip="Visualiser" matTooltipPosition="left" aria-label="Visualiser le détail de l’élément" (click)="goToConvention(row.id)">
           <span class="fa fa-eye" aria-hidden="true"></span>
           <span class="eye-label">Visualiser</span>
-        </button>
+        </a>
       }
     </td>
   </ng-container>

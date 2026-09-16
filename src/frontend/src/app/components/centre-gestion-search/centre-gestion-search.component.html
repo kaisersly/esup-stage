@@ -44,7 +44,7 @@
   <ng-container matColumnDef="action">
     <th mat-header-cell *matHeaderCellDef>Actions</th>
     <td mat-cell *matCellDef="let row">
-      <button class="edit-button" type="button" mat-icon-button matTooltip="Modifier" aria-label="Modifier le centre de gestion" (click)="editCentre(row.id)"><span class="fa fa-pen" aria-label="Modifier" aria-lable="Modifier"></span></button>
+      <a class="edit-button" href="/frontend/#/centre-gestion/{{ row.id }}" mat-icon-button matTooltip="Modifier" aria-label="Modifier le centre de gestion" (click)="editCentre(row.id)"><span class="fa fa-pen" aria-label="Modifier" aria-lable="Modifier"></span></a>
       <button class="delete-button" type="button" mat-icon-button matTooltip="Supprimer" aria-label="Supprimer le centre de gestion" (click)="openDeleteFormModal(row.id)"><span class="fa fa-trash" aria-label="Supprimer"></span></button>
     </td>
   </ng-container>
@@ -84,7 +84,7 @@
     <tr>
       <th>Actions</th>
       <td>
-        <button class="edit-button" type="button" mat-icon-button matTooltip="Modifier" (click)="editCentre(row.id)"><span class="fa fa-pen" aria-label="Modifier"></span></button>
+        <a class="edit-button" href="/frontend/#/centre-gestion/{{ row.id }}" mat-icon-button matTooltip="Modifier" (click)="editCentre(row.id)"><span class="fa fa-pen" aria-label="Modifier"></span></a>
         <button class="delete-button" type="button" mat-icon-button matTooltip="Supprimer" (click)="openDeleteFormModal(row.id)"><span class="fa fa-trash" aria-label="Supprimer"></span></button>
       </td>
     </tr>
