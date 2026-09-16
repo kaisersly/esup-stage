@@ -343,7 +343,7 @@ public class AvenantController {
         if (avenant == null) {
             throw new AppException(HttpStatus.NOT_FOUND, "Avenant non trouvé");
         }
-        signatureService.updateHistorique(avenant);
+        signatureService.update(avenant);
         return AvenantResponseDto.from(avenant);
     }
 

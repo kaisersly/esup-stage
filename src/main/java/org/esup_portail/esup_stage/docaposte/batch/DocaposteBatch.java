@@ -25,19 +25,19 @@ public class DocaposteBatch {
     /**
      * Exécution tous les jours à 1h
      */
-    @Transactional
-    @Deprecated(forRemoval = true)
-    public void updateSignatureInfo() {
-        logger.info("Start getting signature information");
-        AppSignatureEnum appSignature = signatureProperties.getAppSignatureType();
-        if (appSignature == null) {
-            throw new RuntimeException("La signature électronique n'est pas configurée");
-        }
-        if (appSignature == AppSignatureEnum.EXTERNE) {
-            logger.info("La récupération de l'historique sera faite automatiquement");
-        } else {
-            conventionService.updateSignatureElectroniqueHistorique();
-        }
-        logger.info("End getting signature information");
-    }
+    // @Transactional
+    // @Deprecated(forRemoval = true)
+    // public void updateSignatureInfo() {
+    //     logger.info("Start getting signature information");
+    //     AppSignatureEnum appSignature = signatureProperties.getAppSignatureType();
+    //     if (appSignature == null) {
+    //         throw new RuntimeException("La signature électronique n'est pas configurée");
+    //     }
+    //     if (appSignature == AppSignatureEnum.EXTERNE) {
+    //         logger.info("La récupération de l'historique sera faite automatiquement");
+    //     } else {
+    //         conventionService.updateSignatureElectroniqueHistorique();
+    //     }
+    //     logger.info("End getting signature information");
+    // }
 }
