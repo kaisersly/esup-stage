@@ -142,6 +142,15 @@
          [attr.aria-label]="'signature ' + getValidationTooltip(row)">
         <span class="sr-only">{{ getValidationTooltip(row) }}</span>
       </mat-icon>
+      <mat-icon *ngIf="!row.dateEnvoiSignature"
+         fontSet="fa-solid"
+         fontIcon="fa-xmark"
+         [matTooltip]="'Pas envoyée en signature'"
+         role="img"
+         [attr.aria-hidden]="false"
+         [attr.aria-label]="'Pas envoyée en signature'">
+        <span class="sr-only">Pas envoyée en signature</span>
+      </mat-icon>
     </td>
   </ng-container>
   <ng-container matColumnDef="id">
@@ -242,6 +251,15 @@
          [attr.aria-hidden]="false"
          [attr.aria-label]="'signature '+getValidationTooltip(row)">
         <span class="sr-only">{{ getValidationTooltip(row) }}</span>
+      </mat-icon>
+      <mat-icon *ngIf="!row.dateEnvoiSignature"
+         fontSet="fa-solid"
+         fontIcon="fa-xmark"
+         [matTooltip]="'Pas envoyée en signature'"
+         role="img"
+         [attr.aria-hidden]="false"
+         [attr.aria-label]="'Pas envoyée en signature'">
+        <span class="sr-only">Pas envoyée en signature</span>
       </mat-icon>
     </td>
   </ng-container>
@@ -387,6 +405,9 @@
            [attr.aria-hidden]="false"
            [attr.aria-label]="'signature ' + getValidationTooltip(row)">
           <span class="sr-only">{{ getValidationTooltip(row) }}</span>
+        </i>
+        <i *ngIf="!row.dateEnvoiSignature" class="fa-solid fa-xmark"
+          [matTooltip]="'Pas envoyée en signature'">
         </i>
       </td>
     </tr>
