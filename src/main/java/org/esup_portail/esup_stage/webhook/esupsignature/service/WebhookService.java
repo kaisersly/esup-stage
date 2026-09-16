@@ -118,32 +118,32 @@ public class WebhookService {
          return result;
     }
 
-    public List<Historique> getHistorique(String documentId, Convention convention) {
-        AuditTrail response = webClient.get()
-                .uri(signatureProperties.getEsupsignature().getUri() + "/signrequests/audit-trail/" + documentId)
-                .accept(MediaType.APPLICATION_JSON)
-                .retrieve()
-                .bodyToMono(AuditTrail.class)
-                .block();
+    // public List<Historique> getHistorique(String documentId, Convention convention) {
+    //     AuditTrail response = webClient.get()
+    //             .uri(signatureProperties.getEsupsignature().getUri() + "/signrequests/audit-trail/" + documentId)
+    //             .accept(MediaType.APPLICATION_JSON)
+    //             .retrieve()
+    //             .bodyToMono(AuditTrail.class)
+    //             .block();
 
-        List<Historique> historiques = new ArrayList<>();
-        if (response != null) {
-            List<CentreGestionSignataire> signataires = convention.getCentreGestion().getSignataires();
-            for (int ordre = 1; ordre <= response.getAuditSteps().size(); ++ordre) {
-                AuditStep step = response.getAuditSteps().get(ordre - 1);
-                int finalOrdre = ordre;
-                CentreGestionSignataire signataire = signataires.stream().filter(s -> s.getOrdre() == finalOrdre).findAny().orElse(null);
-                if (signataire != null) {
-                    Historique historique = new Historique();
-                    historique.setDateDepot(step.getTimeStampDate());
-                    historique.setDateSignature(step.getTimeStampDate());
-                    historique.setTypeSignataire(signataire.getId().getSignataire());
-                    historiques.add(historique);
-                }
-            }
-        }
-        return historiques;
-    }
+    //     List<Historique> historiques = new ArrayList<>();
+    //     if (response != null) {
+    //         List<CentreGestionSignataire> signataires = convention.getCentreGestion().getSignataires();
+    //         for (int ordre = 1; ordre <= response.getAuditSteps().size(); ++ordre) {
+    //             AuditStep step = response.getAuditSteps().get(ordre - 1);
+    //             int finalOrdre = ordre;
+    //             CentreGestionSignataire signataire = signataires.stream().filter(s -> s.getOrdre() == finalOrdre).findAny().orElse(null);
+    //             if (signataire != null) {
+    //                 Historique historique = new Historique();
+    //                 historique.setDateDepot(step.getTimeStampDate());
+    //                 historique.setDateSignature(step.getTimeStampDate());
+    //                 historique.setTypeSignataire(signataire.getId().getSignataire());
+    //                 historiques.add(historique);
+    //             }
+    //         }
+    //     }
+    //     return historiques;
+    // }
 
     public InputStream download(String documentId) {
         return webClient.get()

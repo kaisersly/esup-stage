@@ -452,16 +452,16 @@ public class ConventionService {
         return sb.toString().trim();
     }
 
-    public void updateSignatureElectroniqueHistorique() {
-        List<Convention> conventions = conventionJpaRepository.getSignatureInfoToUpdate();
-        for (Convention convention : conventions) {
-            try {
-                signatureService.updateHistorique(convention);
-            } catch (Exception e) {
-                logger.error(e.getMessage(), e);
-            }
-        }
-    }
+    // public void updateSignatureElectroniqueHistorique() {
+    //     List<Convention> conventions = conventionJpaRepository.getSignatureInfoToUpdate();
+    //     for (Convention convention : conventions) {
+    //         try {
+    //             signatureService.updateHistorique(convention);
+    //         } catch (Exception e) {
+    //             logger.error(e.getMessage(), e);
+    //         }
+    //     }
+    // }
 
     public String parseNumTel(String numTel) {
         if (!Strings.isEmpty(numTel)) {

@@ -326,77 +326,77 @@ public class SignatureService {
         return count;
     }
 
-    public void updateHistorique(Convention convention) {
-        if (convention == null) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "Convention inexistante");
-        }
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTime(new Date());
-        calendar.add(Calendar.MINUTE, -30);
-        Date nowMinus30 = calendar.getTime();
-        if (convention.getDateActualisationSignature() != null && nowMinus30.before(convention.getDateActualisationSignature())) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "Le rafraichissement des données n'est possible que toutes les 30 minutes");
-        }
-        AppSignatureEnum appSignature = signatureProperties.getAppSignatureType();
-        if (appSignature == null) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "La signature électronique n'est pas configurée");
-        }
+    // public void updateHistorique(Convention convention) {
+    //     if (convention == null) {
+    //         throw new AppException(HttpStatus.BAD_REQUEST, "Convention inexistante");
+    //     }
+    //     Calendar calendar = Calendar.getInstance();
+    //     calendar.setTime(new Date());
+    //     calendar.add(Calendar.MINUTE, -30);
+    //     Date nowMinus30 = calendar.getTime();
+    //     if (convention.getDateActualisationSignature() != null && nowMinus30.before(convention.getDateActualisationSignature())) {
+    //         throw new AppException(HttpStatus.BAD_REQUEST, "Le rafraichissement des données n'est possible que toutes les 30 minutes");
+    //     }
+    //     AppSignatureEnum appSignature = signatureProperties.getAppSignatureType();
+    //     if (appSignature == null) {
+    //         throw new AppException(HttpStatus.BAD_REQUEST, "La signature électronique n'est pas configurée");
+    //     }
 
-        try {
-            List<Historique> historiques = new ArrayList<>();
-            switch (appSignature) {
-                case DOCAPOSTE:
-                    historiques = docaposteClient.getHistorique(convention.getDocumentId(), convention.getCentreGestion().getSignataires());
-                    break;
-                case ESUPSIGNATURE:
-                    historiques = webhookService.getHistorique(convention.getDocumentId(), convention);
-                    break;
-                case EXTERNE:
-                    webhookService.getHistoriqueExterne(convention);
-                    return;
-            }
-            setSignatureHistorique(convention, historiques);
-        } catch (Exception e) {
-            logger.error(e);
-            throw new AppException(HttpStatus.INTERNAL_SERVER_ERROR, "Erreur de la récupération de l'historique");
-        }
-    }
+    //     try {
+    //         List<Historique> historiques = new ArrayList<>();
+    //         switch (appSignature) {
+    //             case DOCAPOSTE:
+    //                 historiques = docaposteClient.getHistorique(convention.getDocumentId(), convention.getCentreGestion().getSignataires());
+    //                 break;
+    //             case ESUPSIGNATURE:
+    //                 historiques = webhookService.getHistorique(convention.getDocumentId(), convention);
+    //                 break;
+    //             case EXTERNE:
+    //                 webhookService.getHistoriqueExterne(convention);
+    //                 return;
+    //         }
+    //         setSignatureHistorique(convention, historiques);
+    //     } catch (Exception e) {
+    //         logger.error(e);
+    //         throw new AppException(HttpStatus.INTERNAL_SERVER_ERROR, "Erreur de la récupération de l'historique");
+    //     }
+    // }
 
-    public void updateHistorique(Avenant avenant) {
-        if (avenant == null) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "Avenant inexistant");
-        }
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTime(new Date());
-        calendar.add(Calendar.MINUTE, -30);
-        Date nowMinus30 = calendar.getTime();
-        if (avenant.getDateActualisationSignature() != null && nowMinus30.before(avenant.getDateActualisationSignature())) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "Le rafraichissement des données n'est possible que toutes les 30 minutes");
-        }
-        AppSignatureEnum appSignature = signatureProperties.getAppSignatureType();
-        if (appSignature == null) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "La signature électronique n'est pas configurée");
-        }
+    // public void updateHistorique(Avenant avenant) {
+    //     if (avenant == null) {
+    //         throw new AppException(HttpStatus.BAD_REQUEST, "Avenant inexistant");
+    //     }
+    //     Calendar calendar = Calendar.getInstance();
+    //     calendar.setTime(new Date());
+    //     calendar.add(Calendar.MINUTE, -30);
+    //     Date nowMinus30 = calendar.getTime();
+    //     if (avenant.getDateActualisationSignature() != null && nowMinus30.before(avenant.getDateActualisationSignature())) {
+    //         throw new AppException(HttpStatus.BAD_REQUEST, "Le rafraichissement des données n'est possible que toutes les 30 minutes");
+    //     }
+    //     AppSignatureEnum appSignature = signatureProperties.getAppSignatureType();
+    //     if (appSignature == null) {
+    //         throw new AppException(HttpStatus.BAD_REQUEST, "La signature électronique n'est pas configurée");
+    //     }
 
-        try {
-            List<Historique> historiques = new ArrayList<>();
-            switch (appSignature) {
-                case DOCAPOSTE:
-                    historiques = docaposteClient.getHistorique(avenant.getDocumentId(), avenant.getConvention().getCentreGestion().getSignataires());
-                    break;
-                case ESUPSIGNATURE:
-                    historiques = webhookService.getHistorique(avenant.getDocumentId(), avenant.getConvention());
-                    break;
-                case EXTERNE:
-                    webhookService.getHistoriqueExterne(avenant);
-                    return;
-            }
-            setSignatureHistorique(avenant, historiques);
-        } catch (Exception e) {
-            logger.error(e);
-            throw new AppException(HttpStatus.INTERNAL_SERVER_ERROR, "Erreur de la récupération de l'historique");
-        }
-    }
+    //     try {
+    //         List<Historique> historiques = new ArrayList<>();
+    //         switch (appSignature) {
+    //             case DOCAPOSTE:
+    //                 historiques = docaposteClient.getHistorique(avenant.getDocumentId(), avenant.getConvention().getCentreGestion().getSignataires());
+    //                 break;
+    //             case ESUPSIGNATURE:
+    //                 historiques = webhookService.getHistorique(avenant.getDocumentId(), avenant.getConvention());
+    //                 break;
+    //             case EXTERNE:
+    //                 webhookService.getHistoriqueExterne(avenant);
+    //                 return;
+    //         }
+    //         setSignatureHistorique(avenant, historiques);
+    //     } catch (Exception e) {
+    //         logger.error(e);
+    //         throw new AppException(HttpStatus.INTERNAL_SERVER_ERROR, "Erreur de la récupération de l'historique");
+    //     }
+    // }
 
     public void setSignatureHistorique(Convention convention, List<Historique> historiques) {
         convention.setDateActualisationSignature(new Date());
@@ -743,7 +743,7 @@ public class SignatureService {
             }
             historiques = switch (appSignature) {
                 case DOCAPOSTE -> signatureClient.getHistorique(avenant.getDocumentId(), avenant.getConvention().getCentreGestion().getSignataires());
-                case ESUPSIGNATURE -> webhookService.getHistorique(avenant.getDocumentId(), avenant.getConvention());
+                case ESUPSIGNATURE -> webhookService.getHistoriqueStatus(avenant.getDocumentId(), avenant.getConvention());
                 default -> historiques;
             };
             setSignatureHistorique(avenant, historiques);
