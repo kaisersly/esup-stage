@@ -237,6 +237,7 @@ public class ImpressionContext {
         private String prenomViseur;
         private String qualiteViseur;
         private String telephone;
+        private String fax;
         private String voie;
         private String prenomPresidentEtab;
         private String nomPresidentEtab;
@@ -257,6 +258,7 @@ public class ImpressionContext {
             this.prenomViseur = centreGestion.getPrenomViseur();
             this.qualiteViseur = centreGestion.getQualiteViseur();
             this.telephone = centreGestion.getTelephone();
+            this.fax = centreGestion.getFax() != null ? centreGestion.getFax() : "";
             this.voie = centreGestion.getVoie();
             if (centreEtablissement != null) {
                 this.prenomPresidentEtab = centreEtablissement.getPrenomViseur();
