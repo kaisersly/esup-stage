@@ -24,7 +24,7 @@
   </mat-card-content>
 </mat-card>
 
-<ng-template #validAction>
+<!--ng-template #validAction>
   <button *ngIf="typeDashboard === 1" class="valid-button" mat-button mat-flat-button [matMenuTriggerFor]="actions"
           [disabled]="selected.length === 0">
     <mat-icon aria-hidden="true">more_vert</mat-icon> Actions
@@ -33,7 +33,7 @@
     <button mat-menu-item (click)="validationAdministrative()">Valider administrativement la sélection</button>
     <button mat-menu-item (click)="envoiSignatureElectronique()">Envoi pour signature électronique</button>
   </mat-menu>
-</ng-template>
+</ng-template> -->
 
 <app-table *ngIf="tableCanLoad" [service]="conventionService" [columns]="columns" [sortColumn]="sortColumn"
            [filters]="filters" [sortOrder]="sortDirection" matSort [matSortActive]="sortColumn" [matSortDirection]="'desc'"
