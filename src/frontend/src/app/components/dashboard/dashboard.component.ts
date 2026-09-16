@@ -232,7 +232,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   setDataGestionnaire(): void {
-    this.columns = ['select', 'id', 'etudiant.nom', 'etudiant.prenom', 'structure.raisonSociale', 'dateDebutStage', 'dateFinStage', 'ufr.libelle', 'etape.libelle', 'enseignant.prenom', 'avenant', 'etatValidation', 'action'];
+    this.columns = ['select', 'id', 'annee', 'etudiant.nom', 'etudiant.prenom', 'structure.raisonSociale', 'dateDebutStage', 'dateFinStage', 'ufr.libelle', 'etape.libelle', 'enseignant.prenom', 'etatValidation', 'action'];
     this.filters = [
       { id: 'id', libelle: 'N° de la convention', type: 'int' },
       { id: 'etudiant', libelle: 'Étudiant', specific: true },
@@ -341,7 +341,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   setDataEnseignant():void{
-  this.columns = ['id', 'etudiant.nom', 'etudiant.prenom', 'ufr.libelle', 'etape.libelle', 'dateDebutStage', 'dateFinStage', 'structure.raisonSociale', 'sujetStage', 'lieuStage', 'avenant', 'etatValidation', 'action'];
+  this.columns = ['id', 'annee', 'etudiant.nom', 'etudiant.prenom', 'ufr.libelle', 'etape.libelle', 'dateDebutStage', 'dateFinStage', 'structure.raisonSociale', 'sujetStage', 'lieuStage', 'etatValidation', 'action'];
   this.filters = [
     { id: 'id', libelle: 'N° de la convention', type: 'int' },
     { id: 'etudiant', libelle: 'Étudiant', specific: true },
@@ -352,7 +352,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     { id: 'structure', libelle: 'Établissement d\'accueil', specific: true },
     { id: 'sujetStage', libelle: 'Sujet du stage' },
     { id: 'lieuStage', libelle: 'Lieu du stage' },
-    { id: 'avenant', libelle: 'Avenant', type: 'boolean', specific: true },
     { id: 'etatValidation', libelle: 'État de validation de la convention', type: 'list', options: this.validationsOptions, keyLibelle: 'libelle', keyId: 'id', value: [], specific: true },
     { id: 'langueConvention.code', libelle: 'Langue de convention', type: 'list', options: [], keyLibelle: 'libelle', keyId: 'code', value: [] },
     { id: 'typeConvention.id', libelle: 'Type de convention', type: 'list', options: [], keyLibelle: 'libelle', keyId: 'id', value: [] },
@@ -378,7 +377,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   };
 }
   setDataEtudiant():void{
-    this.columns = ['id', 'structure.raisonSociale', 'dateDebutStage', 'dateFinStage', 'ufr.libelle', 'etape.libelle', 'enseignant.prenom', 'avenant', 'etatValidation', 'annee', 'action'];
+    this.columns = ['id', 'annee', 'structure.raisonSociale', 'dateDebutStage', 'dateFinStage', 'ufr.libelle', 'etape.libelle', 'enseignant.prenom', 'etatValidation', 'action'];
     this.filters = [
       { id: 'id', libelle: 'N° de la convention', type: 'int' },
       { id: 'structure', libelle: 'Établissement d\'accueil', specific: true },
@@ -387,7 +386,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       { id: 'ufr.id', libelle: 'Composante', type: 'list', options: [], keyLibelle: 'libelle', keyId: 'id', value: [], specific: true },
       { id: 'etape.id', libelle: 'Étape', type: 'list', options: [], keyLibelle: 'libelleAvecCode', keyId: 'id', value: [], specific: true },
       { id: 'enseignant', libelle: 'Enseignant', specific: true },
-      { id: 'avenant', libelle: 'Avenant', type: 'boolean', specific: true },
       { id: 'etatValidation', libelle: 'État de validation de la convention', type: 'list', options: this.validationsOptions, keyLibelle: 'libelle', keyId: 'id', value: [], specific: true },
       { id: 'annee', libelle: 'Année', type: 'annee', options: [], keyLibelle: 'libelle', keyId: 'libelle', value: [] },
       { id: 'structure.pays.id', libelle: 'Pays de l’établissement d\'accueil', type: 'list', options: [], keyLibelle: 'libelle', keyId: 'id', value: [], searchable: true },
