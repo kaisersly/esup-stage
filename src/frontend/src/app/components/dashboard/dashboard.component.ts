@@ -278,7 +278,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
             details: { title: 'Détail du projet' },
             dureeExceptionnelle: { title: 'Durée du stage' },
             nbJoursHebdo: { title: 'Nbre de jours de travail' },
-            nbHeuresHebdo: { title: 'Nbre d’heures hebdomadaire' },
+            nbHeuresHebdo: { title: 'Nbre d’heures hebdomadaires (par semaine)' },
             gratification: { title: 'Gratification' },
             uniteDuree: { title: 'Unité Durée gratification' },
             validationConvention: { title: this.validationLibelles.validationConvention },
