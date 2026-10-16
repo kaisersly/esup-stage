@@ -378,6 +378,11 @@ export class TableComponent implements OnInit, AfterContentInit, OnDestroy {
     const f: any = {};
     for (const key of Object.keys(this.filterValues)) {
       const filterValue = this.filterValues[key];
+      // Filtre "Année" sur "Toutes les années" : c'est la valeur affichée dans le champ,
+      // aucun filtre ne doit être envoyé à l'API (sinon LIKE '%toutes les années%' ne remonterait rien)
+      if (key === 'annee' && (filterValue?.value === 'Toutes les années' || filterValue?.value === 'any')) {
+        continue;
+      }
       if (
         filterValue?.value !== undefined &&
         filterValue.value !== '' &&

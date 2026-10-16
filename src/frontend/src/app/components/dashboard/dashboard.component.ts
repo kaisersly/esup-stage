@@ -385,7 +385,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       { id: 'etape.id', libelle: 'Étape', type: 'list', options: [], keyLibelle: 'libelleAvecCode', keyId: 'id', value: [], specific: true },
       { id: 'enseignant', libelle: 'Enseignant', specific: true },
       { id: 'etatValidation', libelle: 'État de validation de la convention', type: 'list', options: this.validationsOptions, keyLibelle: 'libelle', keyId: 'id', value: [], specific: true },
-      { id: 'annee', libelle: 'Année', type: 'annee', options: [], keyLibelle: 'libelle', keyId: 'libelle', value: [] },
+      { id: 'annee', libelle: 'Année', type: 'annee', options: [], keyLibelle: 'libelle', keyId: 'libelle', value: 'Toutes les années', permanent: true },
       { id: 'structure.pays.id', libelle: 'Pays de l’établissement d\'accueil', type: 'list', options: [], keyLibelle: 'libelle', keyId: 'id', value: [], searchable: true },
     ];
 
@@ -411,10 +411,19 @@ export class DashboardComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // "Toutes les années" : valeur sentinelle affichée dans le champ "Année" du panneau
+    // de filtres, mais ignorée par TableComponent.getFilters() => aucun filtre année envoyé.
+    // On ne supprime jamais la clé 'annee' de filterValues (le template de app-table lit
+    // filterValues[filter.id].value : une clé supprimée provoquerait un TypeError).
     if (this.anneeEnCours.any) {
-      // Pas de filtre API pour "Toutes les années", mais on mémorise le choix pour le retour
-      delete this.appTable.filterValues['annee'];
+      if (this.appTable.filterValues['annee']) {
+        this.appTable.setFilterValue('annee', 'Toutes les années');
+      }
+    } else if (this.appTable.filterValues['annee']) {
+      // Étudiant : le champ "Année" existe dans le panneau de filtres
+      this.appTable.setFilterValue('annee', this.anneeEnCours.libelle);
     } else {
+      // Gestionnaire / enseignant : sélecteur "Année universitaire" en haut du dashboard
       this.appTable.setFilter({
         id: 'annee',
         type: 'text',
@@ -433,7 +442,18 @@ export class DashboardComponent implements OnInit, OnDestroy {
       return;
     }
     const filters = this.appTable.getFilterValues();
-    if (this.anneeEnCours?.any) {
+    const filtrePanneau = this.appTable.filterValues['annee'];
+    if (filtrePanneau) {
+      // Étudiant : on mémorise la valeur réellement affichée dans le champ "Année"
+      filters['annee'] = {
+        id: 'annee',
+        type: 'annee',
+        value: filtrePanneau.value,
+        specific: false,
+        permanent: true
+      };
+    } else if (this.anneeEnCours?.any) {
+      // Gestionnaire / enseignant : pas de champ "Année" dans le panneau
       filters['annee'] = {
         id: 'annee',
         type: 'text',
